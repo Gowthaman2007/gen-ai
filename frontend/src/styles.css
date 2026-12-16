@@ -149,3 +149,33 @@ td b{font-weight:650}
 footer{font-size:9px;color:#8d9aa6;padding-top:30px}
 @media(max-width:1000px){.faculty-layout{grid-template-columns:1fr}.schedule-toolbar{align-items:flex-start;flex-direction:column}.timetable-heading{padding:15px}}
 @media(max-width:720px){.welcome-row h1{font-size:25px}.welcome-row p{font-size:12px}.hero-card{padding:23px;min-height:230px}.hero-card h2{font-size:29px}.panel{padding:16px}.metrics{gap:9px}.metric-card{min-height:78px;padding:11px}.metric-card span{font-size:9px}.schedule-legend{gap:10px}.timetable-heading{flex-direction:column}.timetable-footnote{align-items:flex-start;flex-direction:column;gap:8px}.schedule-toolbar select{width:100%}}
+
+/* Timetable legibility + compact, predictable row sizing */
+.timetable-grid{min-width:1040px;table-layout:fixed}
+.timetable-grid tbody tr{height:126px}
+.timetable-grid tbody th.period-cell{height:126px;padding:12px 13px;vertical-align:middle}
+.period-cell b{font-size:12px;line-height:1.25;color:#263d50}
+.period-cell span{font-size:10px;line-height:1.45;margin-top:6px;color:#63788a;white-space:normal}
+.timetable-grid td{height:126px;max-height:126px;padding:6px;vertical-align:middle;overflow:hidden}
+.timetable-event{height:auto;min-height:0;max-height:112px;overflow:hidden;padding:8px 9px;gap:4px;border-radius:6px}
+.timetable-event b{font-size:12px;line-height:1.3;color:#213d53}
+.timetable-event>span{font-size:11px;line-height:1.25;color:#526c80}
+.timetable-event small{font-size:10px;line-height:1.3;color:#62788a}
+.timetable-event small svg{width:10px;height:10px}
+.empty-slot{height:100%;min-height:92px;font-size:13px}
+.timetable-grid thead th{font-size:11px;padding:12px 8px}
+.timetable-grid thead th:first-child{font-size:10px}
+.timetable-heading h3{font-size:16px}
+.timetable-heading p{font-size:12px}
+.timetable-footnote{font-size:11px}
+@media(max-width:720px){
+ .timetable-grid{min-width:1000px}
+ .timetable-grid tbody tr{height:120px}
+ .timetable-grid tbody th.period-cell,.timetable-grid td{height:120px}
+ .timetable-event{max-height:108px;padding:7px}
+ .period-cell b{font-size:11px}
+ .period-cell span{font-size:9px}
+ .timetable-event b{font-size:11px}
+ .timetable-event>span{font-size:10px}
+ .timetable-event small{font-size:9px}
+}
