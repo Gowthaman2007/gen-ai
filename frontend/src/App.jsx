@@ -51,7 +51,7 @@ export default function App() {
       <header className="topbar"><div className="breadcrumbs">Workspace <ChevronRight size={14}/><b>{active}</b></div><div className="top-actions"><div className="status"><i/> System ready</div><button className="icon-button" aria-label="Notifications" onClick={()=>setActive("Notifications")}><Bell size={18}/></button><div className="avatar">A</div></div></header>
       <div className="content page-enter">
         {active==="Overview" && <Overview file={file} setFile={setFile} loading={loading} uploadProgress={uploadProgress} analyze={analyzeWorkbook} error={error} analysis={analysis} setActive={setActive}/>}
-        {active==="Timetable analysis" && <AnalysisPage analysis={analysis} entries={entries} file={file} setFile={setFile} loading={loading} analyze={analyzeWorkbook} error={error}/>}
+        {active==="Timetable analysis" && <AnalysisPage analysis={analysis} entries={entries} file={file} setFile={setFile} loading={loading} uploadProgress={uploadProgress} analyze={analyzeWorkbook} error={error}/>}
         {active==="Faculty schedules" && <FacultyPage faculty={faculty} entries={entries} search={facultySearch} setSearch={setFacultySearch} hasAnalysis={!!analysis}/>}
         {active==="Notifications" && <NotificationsPage entries={entries} hasAnalysis={!!analysis}/>}
         <footer>FacultyFlow AI <span>•</span> Department timetable automation <span>•</span> Asia/Kolkata</footer>
