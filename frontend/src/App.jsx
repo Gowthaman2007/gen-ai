@@ -19,6 +19,7 @@ export default function App() {
   const [analysis, setAnalysis] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [facultySearch, setFacultySearch] = useState("");
   const entries = useMemo(() => analysis?.sheets?.flatMap((sheet) => sheet.entries) || [], [analysis]);
   const faculty = useMemo(() => {
@@ -28,10 +29,11 @@ export default function App() {
 
   async function analyzeWorkbook() {
     if (!file) return;
-    setLoading(true); setError(""); setAnalysis(null);
+    setLoading(true); setError(""); setAnalysis(null); setUploadProgress(0);
     const body = new FormData(); body.append("file", file);
     try {
-      const { data } = await axios.post("/api/timetable/analyze", body);
+      const { data } = await axios.post("/api/timetable/analyze", body, { onUploadProgress: (event) => { if (event.total) setUploadProgress(Math.round((event.loaded / event.total) * 100)); } });
+      setUploadProgress(100);
       setAnalysis(data); setActive("Timetable analysis");
     } catch (err) {
       setError(err.response?.data?.message || "Analysis failed. Confirm that the backend is running on port 5001.");
@@ -47,8 +49,8 @@ export default function App() {
     </aside>
     <main className="main-area">
       <header className="topbar"><div className="breadcrumbs">Workspace <ChevronRight size={14}/><b>{active}</b></div><div className="top-actions"><div className="status"><i/> System ready</div><button className="icon-button" aria-label="Notifications" onClick={()=>setActive("Notifications")}><Bell size={18}/></button><div className="avatar">A</div></div></header>
-      <div className="content">
-        {active==="Overview" && <Overview file={file} setFile={setFile} loading={loading} analyze={analyzeWorkbook} error={error} analysis={analysis} setActive={setActive}/>}
+      <div className="content page-enter">
+        {active==="Overview" && <Overview file={file} setFile={setFile} loading={loading} uploadProgress={uploadProgress} analyze={analyzeWorkbook} error={error} analysis={analysis} setActive={setActive}/>}
         {active==="Timetable analysis" && <AnalysisPage analysis={analysis} entries={entries} file={file} setFile={setFile} loading={loading} analyze={analyzeWorkbook} error={error}/>}
         {active==="Faculty schedules" && <FacultyPage faculty={faculty} entries={entries} search={facultySearch} setSearch={setFacultySearch} hasAnalysis={!!analysis}/>}
         {active==="Notifications" && <NotificationsPage entries={entries} hasAnalysis={!!analysis}/>}
@@ -60,7 +62,7 @@ export default function App() {
 
 function PageHeading({eyebrow,title,desc}) { return <section className="welcome-row"><div><div className="eyebrow"><Sparkles size={14}/>{eyebrow}</div><h1>{title}</h1><p>{desc}</p></div><div className="date-chip"><CalendarDays size={17}/> Academic year 2026–27</div></section>; }
 function UploadCard({file,setFile,loading,analyze,error}) {
-  return <><section className="hero-card"><div className="hero-copy"><div className="hero-kicker">EXCEL → INTELLIGENCE → ACTION</div><h2>One timetable.<br/>Every faculty informed.</h2><p>Upload the department workbook. FacultyFlow analyzes class slots, subjects and venues, then prepares personalized schedules.</p><label className="upload-button"><CloudUpload size={17}/> Choose timetable Excel<input type="file" accept=".xlsx" onChange={e=>setFile(e.target.files?.[0]||null)}/></label>{file&&<div className="selected-file"><FileSpreadsheet size={15}/>{file.name}</div>}</div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="calendar-art"><div className="calendar-top"><span/><span/><span/></div><div className="calendar-grid">{Array.from({length:12},(_,i)=><i key={i} className={[2,4,7,9].includes(i)?"filled":""}/>)}</div><div className="calendar-check"><CheckCircle2 size={23}/></div></div></div></section>
+  return <><section className="hero-card"><div className="hero-copy"><div className="hero-kicker">EXCEL → INTELLIGENCE → ACTION</div><h2>One timetable.<br/>Every faculty informed.</h2><p>Upload the department workbook. FacultyFlow analyzes class slots, subjects and venues, then prepares personalized schedules.</p><div className={dragging?"drop-zone dragging":"drop-zone"} onDragOver={e=>{e.preventDefault();setDragging(true);}} onDragLeave={()=>setDragging(false)} onDrop={e=>{e.preventDefault();setDragging(false);acceptFile(e.dataTransfer.files?.[0]);}}><label className="upload-button"><CloudUpload size={17}/> Choose timetable Excel<input type="file" accept=".xlsx" onChange={e=>acceptFile(e.target.files?.[0])}/></label><span>or drag and drop your .xlsx file here</span></div>{file&&<div className="selected-file"><FileSpreadsheet size={15}/>{file.name}<button className="remove-file" onClick={()=>setFile(null)} disabled={loading}>Remove</button></div>}{loading&&<div className="upload-progress"><div className="progress-copy"><span>{uploadProgress<100?"Uploading workbook":"Analyzing timetable structure"}</span><b>{uploadProgress<100?uploadProgress+"%":"Please wait"}</b></div><div className="progress-track"><i style={{width:uploadProgress+"%"}}/></div><div className="processing-steps"><span className="step-live">Reading sheets</span><span>Extracting periods</span><span>Checking faculty</span></div></div>}</div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="calendar-art"><div className="calendar-top"><span/><span/><span/></div><div className="calendar-grid">{Array.from({length:12},(_,i)=><i key={i} className={[2,4,7,9].includes(i)?"filled":""}/>)}</div><div className="calendar-check"><CheckCircle2 size={23}/></div></div></div></section>
   {file&&<div className="analyze-row"><div><b>{file.name}</b><small>Ready for workbook analysis</small></div><button className="primary-button" onClick={analyze} disabled={loading}>{loading?<LoaderCircle className="spin" size={17}/>:<Sparkles size={17}/>} {loading?"Analyzing workbook...":"Analyze timetable"}</button></div>}
   {error&&<div className="error-banner"><AlertTriangle size={18}/>{error}</div>}</>;
 }
