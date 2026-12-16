@@ -30,3 +30,122 @@ footer{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.01em}
 .timetable-shell{padding:0;margin-top:16px;overflow:hidden}.timetable-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 19px;border-bottom:1px solid #e9eef2}.timetable-heading h3,.faculty-panel-heading h3{font:700 15px 'Source Sans 3',sans-serif;letter-spacing:-.02em;margin:0 0 4px;color:#203246}.timetable-heading p,.faculty-panel-heading p{margin:0;color:#8291a0;font-size:11px}.timetable-scroll{overflow:auto}.timetable-grid{width:100%;min-width:900px;table-layout:fixed;border-collapse:separate;border-spacing:0;white-space:normal;font-size:11px}.timetable-grid th{position:static;background:#f5f8fa;color:#647789;padding:12px 10px;text-align:left;font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.04em;border-bottom:1px solid #e5ebef;border-right:1px solid #eaf0f3}.timetable-grid th:first-child{width:145px}.timetable-grid td{vertical-align:top;height:94px;padding:7px;border-bottom:1px solid #edf1f4;border-right:1px solid #edf1f4;background:#fff}.timetable-grid tbody tr:hover td{background:#fbfcfd}.timetable-grid .period-cell{background:#f8fafb;color:#34495b}.period-cell b,.period-cell span{display:block}.period-cell b{font:600 11px 'Source Sans 3',sans-serif;color:#30475b;letter-spacing:0}.period-cell span{font:400 9px 'IBM Plex Mono',monospace;color:#8594a2;margin-top:5px;line-height:1.5}.timetable-event{height:100%;min-height:72px;padding:9px 9px 8px;border-radius:7px;border-left:3px solid #7ea8c0;background:#eef5f8;animation:rise-in .3s both}.timetable-event.lab-event{border-left-color:#bd9b73;background:#f8f3ec}.timetable-event b,.timetable-event span,.timetable-event small{display:flex;align-items:center;gap:4px}.timetable-event b{font-size:11px;line-height:1.3;color:#263d50}.timetable-event span{font-size:10px;color:#5e7284;margin-top:4px}.timetable-event small{font-size:9px;color:#788b9a;margin-top:5px;line-height:1.25}.empty-slot{display:grid;place-items:center;min-height:70px;color:#c0cbd2;font-size:12px}.timetable-footnote{padding:12px 17px;border-top:1px solid #edf1f4;font-size:9px}.faculty-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:14px;margin-top:18px}.faculty-panel{margin:0}.faculty-panel-heading{margin-bottom:13px}.faculty-summary{background:linear-gradient(145deg,#fff,#f7fafb)}.faculty-summary h2{font-size:19px;font-weight:700;color:#263b4d;margin:9px 0 4px}.faculty-summary>p{font-size:11px;color:#81909e;margin:0 0 15px}.faculty-summary-stat{display:inline-flex;align-items:center;gap:9px;margin-right:22px;color:#66849a}.faculty-summary-stat svg{width:17px}.faculty-summary-stat b,.faculty-summary-stat span{display:block}.faculty-summary-stat b{font-size:15px;color:#30475a}.faculty-summary-stat span{font-size:9px;color:#8292a0}.schedule-title{margin-top:23px}.schedule-title h2{font-size:17px}.analysis-section{animation:rise-in .35s both}.table-panel,.warning-panel{margin-top:14px}.warning-panel{max-height:230px;overflow:auto}.section-title{gap:12px}.success-pill{white-space:nowrap}.count-pill{white-space:nowrap}.empty-state{padding:28px}.empty-state svg{stroke-width:1.5}.search-box:focus-within{border-color:#8eafc2;box-shadow:0 0 0 3px #8eafc21c}.search-box input{font-size:12px}.faculty-chip{font-size:11px;padding:8px 13px}.reminder-settings select{min-width:210px;font-size:12px}.preview-alert b{font-size:12px}.preview-alert span{font-size:11px}.panel-heading h3{font-size:15px}.panel-heading p,.section-title p,.welcome-row p{font-size:12px;line-height:1.5}.metric-card span{font-size:11px}.metric-card strong{font-size:22px}.step-row b{font-size:12px}.step-row small{font-size:11px}.quick-link{font-size:12px}.sheet-card b{font-size:11px}.sheet-card small{font-size:10px}.table-wrap table{font-size:11px}th{font-size:9px}td{font-size:11px;padding:12px 14px}
 @media(max-width:900px){.faculty-layout{grid-template-columns:1fr}.schedule-toolbar{align-items:flex-start;flex-direction:column}.timetable-heading{flex-direction:column}.schedule-legend{gap:11px}}
 @media(max-width:720px){.schedule-toolbar select{width:100%;min-width:0}.schedule-toolbar>div:first-child{width:100%}.faculty-summary-stat{margin-bottom:8px}.timetable-heading{padding:15px}.timetable-footnote{align-items:flex-start;flex-direction:column;gap:8px}.welcome-row h1{font-size:26px}}
+
+/* Complete workspace polish and weekly timetable presentation */
+:root{--ink:#203044;--muted:#748397;--line:#e4eaf0;--paper:#fff;--canvas:#f2f5f7;--navy:#172536;--blue:#356b91;--blue-soft:#edf4f8;--green:#2f866b;--amber:#b87932}
+body{font-size:14px;color:var(--ink);background:var(--canvas)}
+button,select,input{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8ab6d1;outline-offset:2px}
+.sidebar{box-shadow:5px 0 24px #1725360a}
+.brand small{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.08em}
+.workspace-label{font-size:9px}
+.nav-item{font-size:13px;font-weight:600;min-height:43px}
+.topbar{box-shadow:0 2px 10px #23364a06}
+.status{font-weight:600}
+.content{max-width:1540px}
+.welcome-row{margin-bottom:22px}
+.welcome-row h1{font-size:31px;line-height:1.15;margin:8px 0 6px}
+.welcome-row p{font-size:13px;line-height:1.55;max-width:680px}
+.eyebrow{font-size:10px;color:#547b96;font-weight:700}
+.date-chip{border-radius:8px;font-weight:600}
+.hero-card{min-height:245px;padding:32px 36px}
+.hero-copy{max-width:570px}
+.hero-card h2{max-width:560px;font-size:35px}
+.hero-card p{font-size:13px;line-height:1.65;max-width:500px}
+.metrics{gap:14px;margin:22px 0}
+.metric-card{min-height:88px;padding:17px}
+.metric-card strong{font-size:23px}
+.metric-card span{font-size:11px;font-weight:500}
+.metric-icon{width:40px;height:40px;border-radius:10px}
+.panel{padding:21px;border-radius:12px}
+.panel-heading h3,.panel h3{font-size:15px;font-weight:700}
+.panel-heading p,.section-title p{font-size:12px;line-height:1.5}
+.step-row{padding:14px 0}
+.step-row b{font-size:12px;font-weight:650}
+.step-row small{font-size:11px;line-height:1.45}
+.quick-link{padding:15px 11px;font-size:12px;font-weight:600}
+.quick-link svg:first-child{width:19px;height:19px}
+.empty-state{padding:35px 20px}
+.empty-state h3{font-size:17px}
+.empty-state p,.muted{font-size:12px;line-height:1.5}
+.upload-button,.primary-button{font-size:12px;font-weight:650;min-height:39px}
+.analyze-row{padding:14px 16px}
+.analyze-row b{font-size:12px}
+.analyze-row small{font-size:11px}
+.error-banner{font-size:12px;line-height:1.5;border:1px solid #f0d1cf;border-radius:9px}
+.analysis-section{margin-top:27px}
+.section-title h2{font-size:20px;font-weight:700}
+.sheet-grid{gap:11px}
+.sheet-card{min-height:66px;padding:13px;border-radius:9px}
+.sheet-card b{font-size:11px}
+.sheet-card small{font-size:10px;line-height:1.35}
+.table-panel .panel-heading{padding:19px 20px 0}
+.table-wrap{max-height:480px}
+table{font-size:11px}
+th{font-size:9px;letter-spacing:.07em;padding:12px 15px}
+td{padding:12px 15px;line-height:1.4}
+td b{font-weight:650}
+.warning-panel{border-radius:10px;padding:16px}
+.warning-panel b{font-size:12px}
+.warning-panel p{font-size:11px;line-height:1.45;color:#8a704d}
+.analysis-note{font-size:11px;line-height:1.5}
+.count-pill,.success-pill{font-size:10px;font-weight:650}
+.faculty-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.8fr);gap:14px;margin:18px 0}
+.faculty-panel{margin:0}
+.faculty-panel-heading h3{margin:0 0 4px}
+.faculty-panel-heading p{font-size:11px;color:var(--muted);margin:0 0 14px}
+.search-box{max-width:none;border-radius:8px;background:#fbfcfd}
+.search-box input{font-size:12px;background:transparent}
+.faculty-chips{gap:7px;margin-top:13px}
+.faculty-chip{font-size:11px;font-weight:600;padding:8px 12px;border-radius:7px}
+.faculty-summary{background:linear-gradient(145deg,#fff,#f7fafb)}
+.faculty-summary h2{font-size:21px;line-height:1.25;margin:10px 0 5px;overflow-wrap:anywhere}
+.faculty-summary>p{font-size:11px;color:var(--muted);line-height:1.45}
+.faculty-summary-stat{display:inline-flex;align-items:center;gap:9px;margin:14px 18px 0 0;color:#507c96}
+.faculty-summary-stat svg{width:18px}
+.faculty-summary-stat b,.faculty-summary-stat span{display:block}
+.faculty-summary-stat b{font-size:17px;color:var(--ink)}
+.faculty-summary-stat span{font-size:10px;color:var(--muted)}
+.schedule-title{margin:24px 0 13px}
+.schedule-title h2{font-size:19px}
+.schedule-toolbar{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:18px 0 13px;padding:15px 17px}
+.schedule-toolbar>div:first-child{display:grid;gap:7px}
+.toolbar-label{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.08em;color:#6e8192}
+.schedule-toolbar select,.reminder-settings select{min-width:190px;border:1px solid #dce5ec;border-radius:7px;background:#fff;padding:10px 34px 10px 11px;color:#2b4053;font-size:12px;font-weight:600}
+.schedule-legend,.timetable-footnote{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#718195;font-size:10px}
+.schedule-legend span,.timetable-footnote span{display:inline-flex;align-items:center;gap:6px}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:3px;background:#8baec4}
+.legend-dot.lab{background:#c39a67}
+.timetable-shell{padding:0;overflow:hidden;margin-bottom:18px}
+.timetable-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:19px 20px;border-bottom:1px solid var(--line);background:#fcfdfd}
+.timetable-heading h3{font-size:15px;margin:0 0 4px;font-weight:700}
+.timetable-heading p{font-size:11px;line-height:1.45;color:var(--muted);margin:0}
+.timetable-scroll{overflow:auto;max-width:100%}
+.timetable-grid{width:100%;min-width:980px;border-collapse:separate;border-spacing:0;table-layout:fixed;white-space:normal}
+.timetable-grid thead th{height:45px;text-align:center;background:#f4f7f9;color:#52677a;font-size:10px;font-weight:700;letter-spacing:.04em;border-bottom:1px solid #e1e8ed;border-right:1px solid #e9eef2}
+.timetable-grid thead th:first-child{width:145px;text-align:left;padding-left:16px}
+.timetable-grid tbody th.period-cell{width:145px;min-width:145px;background:#f8fafb;text-align:left;padding:13px 14px;vertical-align:top;border-right:1px solid #e6edf1;border-bottom:1px solid #e6edf1}
+.period-cell b,.period-cell span{display:block}
+.period-cell b{font-size:11px;color:#30475b;font-weight:700}
+.period-cell span{font-family:'IBM Plex Mono',monospace;font-size:9px;color:#8090a0;line-height:1.4;margin-top:5px}
+.timetable-grid td{height:100px;min-width:145px;vertical-align:top;padding:7px;border-right:1px solid #e9eef2;border-bottom:1px solid #e6edf1;background:#fff}
+.timetable-event{height:100%;min-height:83px;padding:9px 10px;border-radius:7px;border-left:3px solid #6f9bb6;background:#edf4f8;display:flex;flex-direction:column;gap:4px;animation:rise-in .3s both}
+.timetable-event.lab-event{border-left-color:#bd9565;background:#f8f2e9}
+.timetable-event b{font-size:11px;line-height:1.3;color:#28465d;font-weight:700;overflow-wrap:anywhere}
+.timetable-event>span{font-size:10px;color:#60778a;font-weight:600}
+.timetable-event small{display:flex;align-items:flex-start;gap:4px;font-size:9px;line-height:1.3;color:#748596;overflow-wrap:anywhere}
+.timetable-event small svg{flex:0 0 auto;margin-top:1px}
+.empty-slot{height:82px;display:grid;place-items:center;color:#c0cbd3;font-size:12px}
+.timetable-footnote{padding:13px 18px;border-top:1px solid #e8edf1;background:#fcfdfd}
+.timetable-footnote .legend-dot{width:7px;height:7px}
+.reminder-settings{margin:18px 0;padding:19px 20px}
+.reminder-settings h3{font-size:14px;font-weight:700}
+.reminder-settings p{font-size:11px;line-height:1.45}
+.preview-alert{padding:15px 0}
+.preview-alert small{font-size:9px;letter-spacing:.04em;font-family:'IBM Plex Mono',monospace}
+.preview-alert b{font-size:12px;font-weight:700}
+.preview-alert span{font-size:11px;line-height:1.4}
+.alert-symbol{border-radius:9px}
+footer{font-size:9px;color:#8d9aa6;padding-top:30px}
+@media(max-width:1000px){.faculty-layout{grid-template-columns:1fr}.schedule-toolbar{align-items:flex-start;flex-direction:column}.timetable-heading{padding:15px}}
+@media(max-width:720px){.welcome-row h1{font-size:25px}.welcome-row p{font-size:12px}.hero-card{padding:23px;min-height:230px}.hero-card h2{font-size:29px}.panel{padding:16px}.metrics{gap:9px}.metric-card{min-height:78px;padding:11px}.metric-card span{font-size:9px}.schedule-legend{gap:10px}.timetable-heading{flex-direction:column}.timetable-footnote{align-items:flex-start;flex-direction:column;gap:8px}.schedule-toolbar select{width:100%}}
