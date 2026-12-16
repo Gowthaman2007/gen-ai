@@ -120,20 +120,20 @@ function Overview({file,setFile,loading,uploadProgress,analyze,error,analysis,se
 }
 function AnalysisPage({analysis,entries,file,setFile,loading,uploadProgress,analyze,error}) {
  return <>
-  <PageHeading eyebrow="WORKBOOK REVIEW" title="Timetable analysis" desc="See what was read from each worksheet, check the extracted class periods and resolve anything that needs attention."/>
+  <PageHeading eyebrow="WORKBOOK REVIEW" title="Timetable analysis" desc="Review every worksheet, inspect extracted teaching periods and resolve incomplete or unusual source details."/>
   <UploadCard file={file} setFile={setFile} loading={loading} uploadProgress={uploadProgress} analyze={analyze} error={error}/>
   {analysis?<><div className="metrics">
     <Metric icon={FileSpreadsheet} label="Worksheets read" value={analysis.summary.sheets} tone="blue"/>
     <Metric icon={CalendarDays} label="Class periods found" value={analysis.summary.classEntries} tone="green"/>
     <Metric icon={Users} label="Faculty identified" value={analysis.summary.facultyIdentified??0} tone="purple"/>
     <Metric icon={AlertTriangle} label="Items to review" value={analysis.summary.warnings} tone="amber"/>
-  </div><AnalysisView analysis={analysis} entries={entries}/></>:<div className="panel empty-state"><FileSpreadsheet size={32}/><h3>No workbook has been analysed</h3><p>Select the department .xlsx file above, then choose “Analyse workbook”.</p></div>}
+  </div><AnalysisView analysis={analysis} entries={entries}/></>:<div className="panel empty-state"><FileSpreadsheet size={32}/><h3>No workbook has been analysed yet</h3><p>Select the department .xlsx file above, then choose “Analyse workbook”.</p></div>}
  </>;
 }
 function WeeklyPage({entries,sections,sectionFilter,setSectionFilter,hasAnalysis}) {
  const visible=entries.filter(e=>sectionFilter==="All sections"||e.section===sectionFilter);
  return <>
-  <PageHeading eyebrow="DEPARTMENT SCHEDULE" title="Weekly timetable" desc="View teaching periods in a familiar day-by-day timetable layout. Choose a class section to focus the grid."/>
+  <PageHeading eyebrow="DEPARTMENT SCHEDULE" title="Weekly timetable" desc="Browse the department week by day and period. Filter to one class section to make room for every subject, venue and faculty assignment."/>
   {!hasAnalysis?<div className="panel empty-state"><CalendarRange size={32}/><h3>Your weekly timetable will appear here</h3><p>Upload and analyse the department workbook to build the timetable grid.</p></div>:<>
     <div className="schedule-toolbar panel"><div><span className="toolbar-label">CLASS SECTION</span><select value={sectionFilter} onChange={e=>setSectionFilter(e.target.value)}><option>All sections</option>{sections.map(s=><option key={s}>{s}</option>)}</select></div><div className="schedule-legend"><span><i className="legend-dot theory"/> Theory / class</span><span><i className="legend-dot lab"/> Laboratory</span></div></div>
     <TimetableGrid entries={visible} mode="department"/>
@@ -142,11 +142,11 @@ function WeeklyPage({entries,sections,sectionFilter,setSectionFilter,hasAnalysis
 }
 function FacultyPage({faculty,entries,search,setSearch,hasAnalysis}) {
  const [selected,setSelected]=useState("");
- const currentFaculty=selected||faculty[0]||"";
  const filtered=faculty.filter(name=>name.toLowerCase().includes(search.toLowerCase()));
+ const currentFaculty=filtered.includes(selected)?selected:(filtered[0]||"");
  const selectedEntries=entries.filter(e=>(e.facultyCandidates||[]).includes(currentFaculty));
  return <>
-  <PageHeading eyebrow="FACULTY WORKSPACE" title="Faculty schedules" desc="Choose a faculty member to see their weekly teaching plan, periods and assigned venues."/>
+  <PageHeading eyebrow="FACULTY WORKSPACE" title="Faculty schedules" desc="Find a colleague and view their teaching week in a period-by-period grid, including class sections and venues."/>
   {!hasAnalysis?<div className="panel empty-state"><Users size={32}/><h3>No faculty schedules yet</h3><p>Analyse a department workbook first. Faculty members will be listed here.</p></div>:<>
     <div className="faculty-layout">
       <div className="panel faculty-panel"><div className="faculty-panel-heading"><div><h3>Faculty directory</h3><p>{faculty.length} faculty names found in the workbook</p></div></div>
@@ -156,7 +156,7 @@ function FacultyPage({faculty,entries,search,setSearch,hasAnalysis}) {
       </div>
       <div className="faculty-summary panel"><span className="toolbar-label">SELECTED FACULTY</span><h2>{currentFaculty||"No faculty identified"}</h2><p>{selectedEntries.length} assigned class periods in the imported workbook.</p><div className="faculty-summary-stat"><CalendarDays/><div><b>{new Set(selectedEntries.map(e=>e.day)).size}</b><span>Teaching days</span></div></div><div className="faculty-summary-stat"><MapPin/><div><b>{new Set(selectedEntries.map(e=>e.venue).filter(Boolean)).size}</b><span>Venues used</span></div></div></div>
     </div>
-    {currentFaculty?<><div className="section-title schedule-title"><div><h2>Weekly teaching timetable</h2><p>Each cell shows the subject, class section and venue for that period.</p></div><span className="count-pill">{selectedEntries.length} periods</span></div><TimetableGrid entries={selectedEntries} mode="faculty"/></>:<div className="panel empty-state"><Users/><h3>No faculty names found</h3><p>Check the Faculty Incharge mapping in the workbook.</p></div>}
+    {currentFaculty?<><div className="section-title schedule-title"><div><h2>Weekly teaching timetable</h2><p>Each timetable cell shows the subject, class section and teaching venue. Select a faculty member to see only their assigned periods.</p></div><span className="count-pill">{selectedEntries.length} periods</span></div><TimetableGrid entries={selectedEntries} mode="faculty"/></>:<div className="panel empty-state"><Users/><h3>No faculty names found</h3><p>Check the Faculty Incharge mapping in the workbook.</p></div>}
   </>}
  </>;
 }
@@ -164,18 +164,18 @@ function TimetableGrid({entries,mode}) {
  const periods=useMemo(()=>[...new Map(entries.map(e=>[String(e.period),{period:e.period,startMinute:e.startMinute,endMinute:e.endMinute,time:e.time}])).values()].sort((a,b)=>(a.startMinute??a.period)-(b.startMinute??b.period)),[entries]);
  const cellEntries=(day,period)=>entries.filter(e=>e.day?.toLowerCase()===day.toLowerCase()&&String(e.period)===String(period));
  if(!periods.length) return <div className="panel empty-state"><CalendarRange/><h3>No class periods to display</h3><p>There are no extracted teaching periods for this selection.</p></div>;
- return <div className="timetable-shell panel"><div className="timetable-heading"><div><h3>{mode==="faculty"?"Faculty week":"Department week"}</h3><p>{mode==="faculty"?"Your teaching commitments, arranged by day and period.":"Class periods arranged by section, day and period."}</p></div><span className="count-pill">{periods.length} periods · {DAYS.length} days</span></div>
+ return <div className="timetable-shell panel"><div className="timetable-heading"><div><h3>{mode==="faculty"?"Faculty week":"Department week"}</h3><p>{mode==="faculty"?"Your teaching commitments, arranged by day and period.":"Department classes arranged by section, day and period."}</p></div><span className="count-pill">{periods.length} periods · {DAYS.length} days</span></div>
    <div className="timetable-scroll"><table className="timetable-grid"><thead><tr><th className="period-head">PERIOD / TIME</th>{DAYS.map(day=><th key={day}>{day}</th>)}</tr></thead><tbody>{periods.map(period=><tr key={period.period}><th className="period-cell"><b>Period {period.period}</b><span>{period.time||"Time not available"}</span></th>{DAYS.map(day=>{const matches=cellEntries(day,period.period);return <td key={day}>{matches.length?matches.map((entry,i)=><div key={i} className={/lab/i.test(entry.subject)?"timetable-event lab-event":"timetable-event"}><b>{entry.subject}</b><span>{entry.section}</span><small><MapPin size={11}/>{entry.venue||"Venue to confirm"}</small>{mode==="department"&&entry.facultyCandidates?.length>0&&<small><Users size={11}/>{entry.facultyCandidates.join(", ")}</small>}</div>):<div className="empty-slot">—</div>}</td>;})}</tr>)}</tbody></table></div>
-   <div className="timetable-footnote"><span><i className="legend-dot theory"/> Scheduled class</span><span><i className="legend-dot lab"/> Laboratory</span><span>Blank cells indicate no extracted class for that period.</span></div>
+   <div className="timetable-footnote"><span><i className="legend-dot theory"/> Scheduled class</span><span><i className="legend-dot lab"/> Laboratory</span><span>Empty cells mean no class was found for that day and period in the uploaded workbook.</span></div>
  </div>;
 }
 function NotificationsPage({entries,hasAnalysis}) {
  const [lead,setLead]=useState("15");
  const reminders=entries.slice(0,6);
  return <>
-  <PageHeading eyebrow="REMINDER CENTRE" title="Class reminders" desc="Choose how early a reminder should appear and review the alerts that the timetable can generate."/>
+  <PageHeading eyebrow="REMINDER CENTRE" title="Class reminders" desc="Set the preferred reminder lead time and review the class details that will appear in faculty alerts."/>
   <div className="panel reminder-settings"><div><h3>Reminder lead time</h3><p>How long before a class should a faculty member be notified?</p></div><select value={lead} onChange={e=>setLead(e.target.value)}><option value="5">5 minutes before class</option><option value="10">10 minutes before class</option><option value="15">15 minutes before class</option><option value="30">30 minutes before class</option></select></div>
-  {!hasAnalysis?<div className="panel empty-state"><Bell size={32}/><h3>No reminders to preview</h3><p>Analyse the department timetable first. Reminder previews will use the extracted class schedule.</p></div>:<div className="panel"><div className="panel-heading"><div><h3>Upcoming reminder examples</h3><p>These are previews only. Automatic delivery needs faculty accounts and notification registration.</p></div><span className="count-pill">{reminders.length} examples</span></div>{reminders.map((entry,i)=><div className="preview-alert" key={i}><div className="alert-symbol"><Bell size={18}/></div><div><small>{entry.day} · {entry.time} · {lead} MIN BEFORE</small><b>{entry.subject} — {entry.section}</b><span>{entry.venue||"Venue to confirm"} · {(entry.facultyCandidates||[]).join(", ")||"Faculty assignment to review"}</span></div></div>)}</div>}
+  {!hasAnalysis?<div className="panel empty-state"><Bell size={32}/><h3>No reminders to preview</h3><p>Analyse the department timetable first. Reminder previews will use the extracted class schedule.</p></div>:<div className="panel"><div className="panel-heading"><div><h3>Upcoming reminder examples</h3><p>Preview only. Live delivery will be enabled after faculty accounts and notification permissions are configured.</p></div><span className="count-pill">{reminders.length} examples</span></div>{reminders.map((entry,i)=><div className="preview-alert" key={i}><div className="alert-symbol"><Bell size={18}/></div><div><small>{entry.day} · {entry.time} · {lead} MIN BEFORE</small><b>{entry.subject} — {entry.section}</b><span>{entry.venue||"Venue to confirm"} · {(entry.facultyCandidates||[]).join(", ")||"Faculty assignment to review"}</span></div></div>)}</div>}
  </>;
 }
 function AnalysisView({analysis,entries}) {
