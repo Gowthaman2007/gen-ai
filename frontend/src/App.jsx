@@ -86,7 +86,7 @@ export default function App() {
             <Metric icon={FileSpreadsheet} label="Worksheets detected" value={analysis ? analysis.summary.sheets : "—"} tone="blue"/>
             <Metric icon={CalendarDays} label="Class entries extracted" value={analysis ? analysis.summary.classEntries : "—"} tone="green"/>
             <Metric icon={Users} label="Sections identified" value={analysis ? analysis.summary.sections : "—"} tone="purple"/>
-            <Metric icon={AlertTriangle} label="Items to verify" value={analysis ? analysis.summary.warnings : "—"} tone="amber"/>
+            <Metric icon={AlertTriangle} label="Faculty identified" value={analysis ? analysis.summary.facultyIdentified : "—"} tone="amber"/>
           </section>
 
           {analysis ? <AnalysisView analysis={analysis} entries={entries}/> : <section className="empty-grid">
@@ -109,10 +109,10 @@ function Step({ n, title, desc }) {
 }
 function AnalysisView({ analysis, entries }) {
   return <section className="analysis-section">
-    <div className="section-title"><div><h2>Workbook analysis results</h2><p>Extracted timetable data. Verify warnings before activating reminders.</p></div><span className="success-pill"><CheckCircle2 size={14}/> Analysis complete</span></div>
+    <div className="section-title"><div><h2>Workbook analysis results</h2><p>Extracted timetable data, faculty candidates and venues. Verify source anomalies before activating reminders.</p></div><span className="success-pill"><CheckCircle2 size={14}/> Analysis complete</span></div>
     <div className="sheet-grid">{analysis.sections.map((section) => <div className="sheet-card" key={section.name}><FileSpreadsheet size={18}/><div><b>{section.name}</b><small>{section.entries} class entries · {section.venue || "Venue needs verification"}</small></div></div>)}</div>
-    <div className="panel table-panel"><div className="panel-heading"><div><h3>Extracted class entries</h3><p>First 80 entries from the workbook</p></div><span className="count-pill">{entries.length} entries</span></div><div className="table-wrap"><table><thead><tr><th>DAY</th><th>TIME</th><th>SUBJECT</th><th>SECTION</th><th>VENUE</th><th>FACULTY</th></tr></thead><tbody>{entries.slice(0,80).map((entry, i) => <tr key={i}><td>{entry.day}</td><td>{entry.time}</td><td><b>{entry.subject}</b></td><td>{entry.section}</td><td>{entry.venue || "Verify"}</td><td><span className="verify-pill">Mapping needed</span></td></tr>)}</tbody></table></div></div>
-    <div className="warning-panel"><AlertTriangle size={18}/><div><b>Verification required</b>{analysis.warnings.length ? analysis.warnings.map((warning, i) => <p key={i}>{warning.sheet}: {warning.message}</p>) : <p>Review faculty assignments and any unusual period timings before publishing.</p>}</div></div>
+    <div className="panel table-panel"><div className="panel-heading"><div><h3>Extracted class entries</h3><p>First 80 entries from the workbook</p></div><span className="count-pill">{entries.length} entries</span></div><div className="table-wrap"><table><thead><tr><th>DAY</th><th>TIME</th><th>SUBJECT</th><th>SECTION</th><th>VENUE</th><th>FACULTY</th></tr></thead><tbody>{entries.slice(0,80).map((entry, i) => <tr key={i}><td>{entry.day}</td><td>{entry.time}</td><td><b>{entry.subject}</b></td><td>{entry.section}</td><td>{entry.venue || "Verify"}</td><td>{entry.facultyCandidates?.length ? entry.facultyCandidates.join(", ") : <span className="verify-pill">Needs mapping</span>}</td></tr>)}</tbody></table></div></div>
+    <div className="warning-panel"><AlertTriangle size={18}/><div><b>Verification required</b>{analysis.warnings.length ? analysis.warnings.map((warning, i) => <p key={i}>{warning.sheet}{warning.day ? ` · ${warning.day} · Period ${warning.period}` : ""}: {warning.message}</p>) : <p>Review faculty assignments and any unusual period timings before publishing.</p> }</div></div>
     <p className="analysis-note">{analysis.note}</p>
   </section>;
 }
